@@ -37,6 +37,9 @@
   height: 100%;
   z-index: 0;
   display: block;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .pixel3d-root #label-layer {

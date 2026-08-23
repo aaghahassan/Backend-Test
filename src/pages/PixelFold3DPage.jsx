@@ -103,7 +103,8 @@ export default function PixelFold3DPage() {
       </div>
 
       <div className="scroll-hint" id="scroll-hint">
-        <span>Drag to spin · Click a part · Scroll to open</span>
+        <span className="hidden sm:inline">Drag to spin · Click a part · Scroll to open</span>
+        <span className="sm:hidden">Drag to spin · 2-finger scroll to open</span>
         <div className="mouse">
           <i />
         </div>

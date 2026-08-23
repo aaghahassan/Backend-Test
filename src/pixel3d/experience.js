@@ -8,6 +8,7 @@ import Lenis from "lenis";
 import { LABELS, PART_DETAILS } from "./config.js";
 import { smoothstep } from "./geometries.js";
 import { createPixel10Pro } from "./phone.js";
+import { bindMobileOrbitScroll } from "./mobileTouch.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,6 +74,8 @@ export function mountPixel3D(root, { lenis: externalLenis, minLoaderMs = 2000 } 
   controls.autoRotate = true;
   controls.autoRotateSpeed = 0.55;
   controls.target.set(0, 2, 0);
+  controls.touches.ONE = THREE.TOUCH.ROTATE;
+  controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
@@ -535,6 +538,10 @@ export function mountPixel3D(root, { lenis: externalLenis, minLoaderMs = 2000 } 
     removeTicker = () => gsap.ticker.remove(onTick);
   }
 
+  const unbindMobileTouch = bindMobileOrbitScroll(canvas, controls, {
+    getLenis: () => lenis,
+  });
+
   const scrollTrigger = ScrollTrigger.create({
     trigger: root.querySelector("#scroll-root"),
     start: "top top",
@@ -628,6 +635,7 @@ export function mountPixel3D(root, { lenis: externalLenis, minLoaderMs = 2000 } 
     canvas.removeEventListener("pointermove", onPointerMove);
     explodeSlider.removeEventListener("input", onSliderInput);
     inspectClose.removeEventListener("click", exitInspect);
+    unbindMobileTouch?.();
     removeTicker?.();
     if (ownsLenis && lenis) lenis.destroy();
     controls.dispose();
