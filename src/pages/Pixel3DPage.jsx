@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { mountPixel3D } from "../pixel3d/experience";
 import { useLenis } from "../hooks/useLenis";
 import { useTheme } from "../context/ThemeContext";
@@ -11,6 +12,8 @@ export default function Pixel3DPage() {
   const lenisRef = useRef(lenis);
   lenisRef.current = lenis;
   const { theme } = useTheme();
+  const [searchParams] = useSearchParams();
+  const focusParam = searchParams.get("focus");
 
   useEffect(() => {
     if (!rootRef.current) return undefined;
@@ -64,6 +67,25 @@ export default function Pixel3DPage() {
   useEffect(() => {
     apiRef.current?.setTheme?.(theme);
   }, [theme]);
+
+  // Deep link from the AI assistant: /3d?focus=camTele  (or ?focus=pixel-10-pro:camTele)
+  useEffect(() => {
+    if (!focusParam) return undefined;
+    const partId = focusParam.includes(":") ? focusParam.split(":").pop() : focusParam;
+    let cancelled = false;
+    const timer = window.setInterval(() => {
+      const api = apiRef.current;
+      if (!api) return;
+      window.clearInterval(timer);
+      api.ready.then(() => {
+        if (!cancelled) api.focusPart(partId);
+      });
+    }, 50);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [focusParam]);
 
   return (
     <div className="pixel3d-root" ref={rootRef} data-scene-theme={theme}>

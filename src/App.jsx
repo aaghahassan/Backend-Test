@@ -1,3 +1,4 @@
+import ChatWidget from "./components/chat/ChatWidget";
 import { useCallback, useEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import gsap from "gsap";
@@ -84,6 +85,7 @@ function AppShell() {
         </Routes>
         {!is3d && <Footer />}
       </div>
+      {introDone && <ChatWidget />}
     </>
   );
 }

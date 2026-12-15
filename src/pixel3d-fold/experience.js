@@ -576,9 +576,14 @@ export function mountPixelFold3D(root, { lenis: externalLenis, minLoaderMs = 200
   updateScene(0);
   tick(performance.now());
 
+  let resolveReady = null;
+  const ready = new Promise((resolve) => {
+    resolveReady = resolve;
+  });
   const revealExperience = () => {
     if (!running) return;
     loader?.classList.add("done");
+    resolveReady?.();
     requestAnimationFrame(() => ScrollTrigger.refresh());
   };
 
@@ -588,7 +593,25 @@ export function mountPixelFold3D(root, { lenis: externalLenis, minLoaderMs = 200
     loaderHideTimer = window.setTimeout(revealExperience, wait);
   });
 
+    // --- Deep-link / AI support: scroll to the opened-up state, then inspect one part ---
+  let focusTimer = null;
+  function focusPart(partId, progress) {
+    if (!phone.parts[partId] || !PART_DETAILS[partId]) return false;
+    const label = LABELS.find((l) => l.id === partId);
+    const p = progress ?? (label ? Math.min(0.8, label.appear + 0.2) : 0.78);
+    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const y = Math.min(1, Math.max(0, p)) * max;
+    window.clearTimeout(focusTimer);
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+    focusTimer = window.setTimeout(() => {
+      if (running) enterInspect(partId);
+    }, 1300);
+    return true;
+  }
+
   function destroy() {
+    window.clearTimeout(focusTimer);
     running = false;
     cancelAnimationFrame(raf);
     if (loaderHideTimer) window.clearTimeout(loaderHideTimer);
@@ -619,5 +642,5 @@ export function mountPixelFold3D(root, { lenis: externalLenis, minLoaderMs = 200
     });
   }
 
-  return { destroy, setTheme: applySceneTheme };
+  return { destroy, setTheme: applySceneTheme, focusPart, ready };
 }
