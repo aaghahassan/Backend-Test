@@ -31,4 +31,3 @@ Open http://localhost:5173
 ## Note
 
 Fan / portfolio demo. Not affiliated with Google. Promo clips sourced from Made by Google YouTube for muted autoplay storytelling.
-# Backend-Test
