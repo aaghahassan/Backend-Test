@@ -1,4 +1,4 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import type { Tool } from "@anthropic-ai/sdk/resources/messages.js";
 import { z } from "zod";
 import { env } from "../config/env.js";
 import {
@@ -32,7 +32,7 @@ export interface ToolContext {
 const compact = () => env.LLM_COMPACT === "on";
 
 // Tool definitions are built per request so the phone ids always reflect the real DB contents.
-export async function buildTools(): Promise<Anthropic.Tool[]> {
+export async function buildTools(): Promise<Tool[]> {
   const { phones, components } = await getCatalogIndex();
   const phoneIds = phones.map((p) => p.id);
   const componentIds = components.map((c) => c.id);
@@ -127,7 +127,7 @@ export async function buildTools(): Promise<Anthropic.Tool[]> {
         required: ["phone_id", "component_id"],
       },
     },
-  ] as Anthropic.Tool[];
+  ] as Tool[];
 }
 
 const schemas = {

@@ -1,6 +1,6 @@
 // Chat agent for any OpenAI-compatible API (Chat Completions + tools):
 // Cerebras, Google Gemini, OpenRouter, Groq, a local Ollama server, and others.
-import type Anthropic from "@anthropic-ai/sdk";
+import type { MessageParam, Tool } from "@anthropic-ai/sdk/resources/messages.js";
 import type { ProviderConfig } from "../lib/llm.js";
 import {
   LlmError,
@@ -29,7 +29,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 // Anthropic-style tool definitions -> OpenAI-style. Tools with no parameters omit `parameters`
 // entirely, because some providers reject an empty object schema.
-export function toOpenAITools(tools: Anthropic.Tool[]) {
+export function toOpenAITools(tools: Tool[]) {
   return tools.map((t) => {
     const schema = t.input_schema as { properties?: Record<string, unknown> };
     const hasParams = schema.properties && Object.keys(schema.properties).length > 0;
@@ -90,7 +90,7 @@ async function chatCompletion(provider: ProviderConfig, body: Record<string, unk
 
 export async function runAgentOpenAI(
   provider: ProviderConfig,
-  history: Anthropic.MessageParam[]
+  history: MessageParam[]
 ): Promise<AgentResult> {
   const tools = toOpenAITools(await buildTools());
   const messages: Message[] = [

@@ -1,4 +1,4 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import type { MessageParam, ToolResultBlockParam } from "@anthropic-ai/sdk/resources/messages.js";
 import { env } from "../config/env.js";
 import { anthropic } from "../lib/anthropic.js";
 import { buildTools, runTool, type FocusAction } from "./tools.js";
@@ -27,8 +27,8 @@ export interface StoredMessage {
 
 // The API requires alternating roles. A failed earlier turn can leave two user messages in a row,
 // so consecutive same-role messages are merged.
-export function toModelMessages(rows: StoredMessage[]): Anthropic.MessageParam[] {
-  const out: Anthropic.MessageParam[] = [];
+export function toModelMessages(rows: StoredMessage[]): MessageParam[] {
+  const out: MessageParam[] = [];
   for (const row of rows) {
     const last = out[out.length - 1];
     if (last && last.role === row.role && typeof last.content === "string") {
@@ -46,7 +46,7 @@ export interface RunOptions {
   only?: string; // force one provider by name (used by the check / eval scripts)
 }
 
-async function runWith(provider: ProviderConfig, history: Anthropic.MessageParam[]): Promise<AgentResult> {
+async function runWith(provider: ProviderConfig, history: MessageParam[]): Promise<AgentResult> {
   if (provider.kind === "anthropic") {
     const r = await runAgentAnthropic(history, { onText: () => {}, onAction: () => {} });
     return { ...r, provider: provider.name };
@@ -57,7 +57,7 @@ async function runWith(provider: ProviderConfig, history: Anthropic.MessageParam
 // Answers a question: cache first, then each configured provider in order. A provider that
 // fails (rate limit, outage, bad key) is skipped for a while and the next one takes over.
 export async function runAgent(
-  history: Anthropic.MessageParam[],
+  history: MessageParam[],
   cb: AgentCallbacks,
   opts: RunOptions = {}
 ): Promise<AgentResult> {
@@ -102,11 +102,11 @@ export async function runAgent(
   throw lastError ?? new LlmError("No AI provider answered", "UPSTREAM");
 }
 
-async function runAgentAnthropic(history: Anthropic.MessageParam[], cb: AgentCallbacks): Promise<AgentResult> {
+async function runAgentAnthropic(history: MessageParam[], cb: AgentCallbacks): Promise<AgentResult> {
   if (!anthropic) throw new LlmError("Anthropic client not configured", "CONFIG");
 
   const tools = await buildTools();
-  const messages: Anthropic.MessageParam[] = [...history];
+  const messages: MessageParam[] = [...history];
   const actions: FocusAction[] = [];
   const toolCalls: string[] = [];
   let fullText = "";
@@ -124,7 +124,7 @@ async function runAgentAnthropic(history: Anthropic.MessageParam[], cb: AgentCal
       tools,
       messages,
     });
-    stream.on("text", (t) => {
+    stream.on("text", (t: string) => {
       fullText += t;
       cb.onText(t);
     });
@@ -134,7 +134,7 @@ async function runAgentAnthropic(history: Anthropic.MessageParam[], cb: AgentCal
 
     if (message.stop_reason !== "tool_use") break;
 
-    const results: Anthropic.ToolResultBlockParam[] = [];
+    const results: ToolResultBlockParam[] = [];
     for (const block of message.content) {
       if (block.type !== "tool_use") continue;
       toolCalls.push(block.name);

@@ -1,0 +1,695 @@
+##### CONFIG IMPORTS/EXPORTS
+src/pixel3d/config.js:1:export const DIM = {
+src/pixel3d/config.js:13:export const COLORWAYS = {
+src/pixel3d/config.js:48:export const CHAPTERS = [
+src/pixel3d/config.js:91:export const PART_DETAILS = {
+src/pixel3d/config.js:262:export const LABELS = [
+src/pixel3d/config.js:278:export const EXPLODE = {
+src/pixel3d-fold/config.js:1:export const DIM = {
+src/pixel3d-fold/config.js:12:export const COLORWAYS = {
+src/pixel3d-fold/config.js:31:export const PART_DETAILS = {
+src/pixel3d-fold/config.js:238:export const LABELS = [
+src/pixel3d-fold/config.js:260:export const EXPLODE = {
+##### PRO PART_DETAILS SAMPLE
+  },
+];
+
+export const PART_DETAILS = {
+  display: {
+    kicker: 'Front',
+    title: '6.3" OLED display',
+    body: 'LTPO OLED panel with even 1.7 mm bezels and a centered punch-hole. 1280×2856 at 495 ppi, 20:9. Smooth Display ramps from 1–120 Hz. Peak brightness 3300 nits, HDR 2200 nits, contrast over 2,000,000:1. 480 Hz PWM dimming. Ultrasonic fingerprint lives under the glass.',
+    specs: ['1280 × 2856', '1–120 Hz LTPO', '3300 nits peak', 'Gorilla Glass Victus 2'],
+  },
+  frontCamera: {
+    kicker: 'Front camera',
+    title: '42 MP ultrawide selfie',
+    body: 'Centered hole-punch camera with autofocus. 42 MP, ƒ/2.2, 103° field of view. Records 4K at 30 or 60 fps. Used for Face Unlock, Video Boost, and Night Sight selfies.',
+    specs: ['42 MP', 'ƒ/2.2', 'PDAF', '4K60'],
+  },
+  fingerprint: {
+    kicker: 'Security',
+    title: 'Ultrasonic fingerprint',
+    body: 'Under-display ultrasonic reader in the lower third of the panel. Reads the 3D ridges of your finger through the OLED stack, including with a light screen protector.',
+    specs: ['Under-display', 'Ultrasonic', 'Pixel Imprint'],
+  },
+  frame: {
+    kicker: 'Chassis',
+    title: 'Polished aluminum frame',
+    body: 'CNC aluminum midframe with a glossy, slightly rounded edge that meets the 2.5D front glass. Antenna splits sit near the top and bottom. IP68 dust and water resistance (1.5 m for 30 minutes).',
+    specs: ['Aluminum', 'IP68', '152.8 × 72 × 8.6 mm', '207 g'],
+  },
+  buttons: {
+    kicker: 'Controls',
+    title: 'Power and volume',
+    body: 'Both sit on the right edge when you face the display. The shorter power button is above the longer volume rocker — matching the Pixel 10 Pro layout. Capacitive feel, metal-matched finish.',
+    specs: ['Power (top)', 'Volume rocker', 'Right edge'],
+  },
+  backGlass: {
+    kicker: 'Back',
+    title: 'Matte Gorilla Glass Victus 2',
+    body: 'Silky matte back glass that hides fingerprints. The polished silver G sits in the lower third. Pixelsnap magnets and the Qi2 coil sit just under this panel.',
+    specs: ['Victus 2', 'Silky matte', 'Pixelsnap ready'],
+  },
+  cameraBar: {
+    kicker: 'Design',
+    title: 'Diamond-cut camera bar',
+    body: 'Raised pill-shaped island in polished metal, with a dark glass window set inside. It does not run edge-to-edge; a matte-glass margin frames it. Houses the triple camera, flash, and thermometer.',
+    specs: ['Polished metal', 'Dark glass insert', 'Raised island'],
+  },
+  camWide: {
+    kicker: 'Rear camera · 1x',
+##### FOLD TITLES AND IDS
+33:    kicker: 'Cover display',
+34:    title: '6.4" Super Actua',
+39:    kicker: 'Inner display',
+40:    title: '8" Super Actua Flex',
+45:    kicker: 'Cover camera',
+46:    title: '10 MP cover selfie',
+51:    kicker: 'Inner camera',
+52:    title: '10 MP inner selfie',
+57:    kicker: 'Hinge',
+58:    title: 'Gearless hinge',
+63:    kicker: 'Chassis',
+64:    title: 'Aerospace aluminum',
+69:    kicker: 'Controls',
+70:    title: 'Power, volume, fingerprint',
+75:    kicker: 'Back',
+76:    title: 'Matte Gorilla Glass Victus 2',
+81:    kicker: 'Design',
+82:    title: 'Camera island',
+87:    kicker: 'Rear camera · 1x',
+88:    title: '48 MP wide',
+93:    kicker: 'Rear camera · 0.5x',
+94:    title: '10.5 MP ultrawide',
+99:    kicker: 'Rear camera · 5x',
+100:    title: '10.8 MP 5× telephoto',
+105:    kicker: 'Focus',
+106:    title: 'Multi-zone LDAF',
+111:    kicker: 'Lighting',
+112:    title: 'LED flash',
+117:    kicker: 'Logic board',
+118:    title: 'Tensor G5 logic board',
+123:    kicker: 'Power · cover leaf',
+124:    title: 'Cover-leaf battery',
+129:    kicker: 'Power · camera leaf',
+130:    title: 'Camera-leaf battery',
+135:    kicker: 'Wireless',
+136:    title: 'Pixelsnap + Qi2 coil',
+141:    kicker: 'Pixelsnap',
+142:    title: 'Pixelsnap magnet array',
+147:    kicker: 'I/O',
+148:    title: 'USB-C 3.2',
+153:    kicker: 'Audio',
+154:    title: 'Bottom speaker',
+159:    kicker: 'I/O',
+160:    title: 'SIM tray',
+165:    kicker: 'Audio',
+166:    title: 'Bottom loudspeaker',
+171:    kicker: 'Audio',
+172:    title: 'Top earpiece',
+177:    kicker: 'Haptics',
+178:    title: 'Linear haptic engine',
+183:    kicker: 'Thermal',
+184:    title: 'Graphite thermal film',
+189:    kicker: 'Identity',
+190:    title: 'Chrome G',
+195:    kicker: 'Audio',
+196:    title: 'Cover earpiece',
+201:    kicker: 'Audio',
+202:    title: 'Bottom microphone',
+207:    kicker: 'Audio',
+208:    title: 'Rear microphone',
+213:    kicker: 'Controls',
+214:    title: 'Volume rocker',
+219:    kicker: 'Controls',
+220:    title: 'Power button',
+225:    kicker: 'Security',
+226:    title: 'Side fingerprint',
+231:    kicker: 'RF',
+232:    title: 'Antenna splits',
+239:  { id: 'coverDisplay', title: 'Cover Display', spec: '6.4" OLED · 1080×2364', appear: 0.12, hide: 0.42, side: 'left' },
+240:  { id: 'innerDisplay', title: 'Inner Display', spec: '8" LTPO · 2076×2152', appear: 0.44, hide: 0.9, side: 'left' },
+241:  { id: 'hinge', title: 'Gearless Hinge', spec: 'Cam mechanism · IP68', appear: 0.46, hide: 0.9, side: 'right' },
+242:  { id: 'motherboard', title: 'Logic Board', spec: 'Tensor G5 · 16 GB', appear: 0.56, hide: 0.9, side: 'right' },
+243:  { id: 'battery', title: 'Cover Battery', spec: 'Dual-cell 5015 mAh', appear: 0.54, hide: 0.9, side: 'left' },
+244:  { id: 'batteryInner', title: 'Camera Battery', spec: 'Split pouch', appear: 0.55, hide: 0.9, side: 'right' },
+245:  { id: 'camWide', title: '48 MP Wide', spec: 'ƒ/1.7 · OIS', appear: 0.52, hide: 0.9, side: 'left' },
+246:  { id: 'camUw', title: '10.5 MP Ultrawide', spec: 'ƒ/2.2 · 127°', appear: 0.53, hide: 0.9, side: 'right' },
+247:  { id: 'camTele', title: '10.8 MP 5× Tele', spec: 'OIS · 20×', appear: 0.54, hide: 0.9, side: 'right' },
+248:  { id: 'coil', title: 'Pixelsnap + Qi2', spec: '15 W · first foldable Qi2', appear: 0.58, hide: 0.9, side: 'left' },
+249:  { id: 'cameraBar', title: 'Camera Island', spec: 'Chrome-rim plateau', appear: 0.5, hide: 0.86, side: 'right' },
+250:  { id: 'frame', title: 'Aluminum Leaves', spec: 'IP68 · 258 g', appear: 0.5, hide: 0.88, side: 'right' },
+251:  { id: 'logo', title: 'Chrome G', spec: 'Back glass', appear: 0.5, hide: 0.86, side: 'left' },
+252:  { id: 'volume', title: 'Volume', spec: 'Right-edge rocker', appear: 0.5, hide: 0.86, side: 'right' },
+253:  { id: 'usbC', title: 'USB-C 3.2', spec: '30 W PPS', appear: 0.58, hide: 0.9, side: 'left' },
+254:  { id: 'speakerGrill', title: 'Bottom Speaker', spec: '6-hole grille', appear: 0.58, hide: 0.9, side: 'right' },
+255:  { id: 'bottomMic', title: 'Bottom Mic', spec: 'Beside USB-C', appear: 0.58, hide: 0.9, side: 'left' },
+256:  { id: 'simTray', title: 'SIM Tray', spec: 'Nano-SIM + eSIM', appear: 0.56, hide: 0.9, side: 'right' },
+257:  { id: 'flash', title: 'LED Flash', spec: 'Camera island', appear: 0.52, hide: 0.86, side: 'right' },
+##### PRO experience.js START
+export function mountPixel3D(root, { lenis: externalLenis, minLoaderMs = 2000 } = {}) {
+  const canvas = root.querySelector("#scene");
+  const loader = root.querySelector("#loader");
+  loader?.classList.remove("done");
+  const loaderStartedAt = performance.now();
+  let loaderHideTimer = null;
+  const progressFill = root.querySelector("#progress-fill");
+  const inspectEl = root.querySelector("#inspect");
+  const inspectKicker = root.querySelector("#inspect-kicker");
+  const inspectTitle = root.querySelector("#inspect-title");
+  const inspectBody = root.querySelector("#inspect-body");
+  const inspectSpecs = root.querySelector("#inspect-specs");
+  const inspectClose = root.querySelector("#inspect-close");
+  const explodeSlider = root.querySelector("#explode-slider");
+  const labelLayer = root.querySelector("#label-layer");
+
+  const state = {
+    progress: 0,
+    color: "obsidian",
+    inspectId: null,
+    hovering: null,
+    dirty: true,
+    lastSlider: -1,
+    anyLabelVisible: false,
+  };
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: false,
+    powerPreference: "high-performance",
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  const scene = new THREE.Scene();
+
+##### PRO experience.js SLIDER AND SCROLL
+  const onPointerMove = (event) => {
+    if (drag) return;
+    pendingPointer = event;
+  };
+
+  const onKeyDown = (event) => {
+    if (event.key === "Escape") exitInspect();
+  };
+
+  canvas.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointerup", onPointerUp);
+  canvas.addEventListener("pointermove", onPointerMove);
+  inspectClose.addEventListener("click", exitInspect);
+  window.addEventListener("keydown", onKeyDown);
+
+  const onSliderInput = () => {
+    const t = Number(explodeSlider.value) / 100;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (lenis) lenis.scrollTo(Math.max(0, t * max), { immediate: true });
+    else window.scrollTo(0, Math.max(0, t * max));
+  };
+  explodeSlider.addEventListener("input", onSliderInput);
+
+##### PRO experience.js LOADER
+      phone.setColorway(btn.dataset.color);
+    });
+  });
+
+  const onResize = () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+    labelRenderer.setSize(w, h);
+    updateScene(state.progress);
+  };
+  window.addEventListener("resize", onResize);
+
+  let raf = 0;
+  let running = true;
+  function tick(now) {
+    if (!running) return;
+    raf = requestAnimationFrame(tick);
+    if (document.hidden) return;
+
+    controls.update();
+    if (state.dirty) {
+      updateScene(state.progress);
+      state.dirty = false;
+    } else if (!state.inspectId) {
+      fitDistance();
+    }
+
+    updateLabels(state.progress);
+
+    if (pendingPointer && now - lastPickAt > 48) {
+      lastPickAt = now;
+      const event = pendingPointer;
+      pendingPointer = null;
+      const id = pickPart(event.clientX, event.clientY);
+      if (id !== state.hovering) {
+        if (state.hovering && state.hovering !== state.inspectId) setHighlight(state.hovering, false);
+        if (id && id !== state.inspectId) setHighlight(id, true);
+        state.hovering = id;
+        canvas.style.cursor = id ? "pointer" : "grab";
+      }
+    }
+
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
+  }
+
+  updateScene(0);
+  tick(performance.now());
+
+  const revealExperience = () => {
+    if (!running) return;
+    loader?.classList.add("done");
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  };
+
+  // Keep the "Building Pixel 10 Pro" screen up for at least minLoaderMs
+##### FOLD experience.js INSPECT
+          m.emissiveIntensity = Math.max(m.emissiveIntensity, 0.45);
+        } else if (m.userData._emInt != null) {
+          m.emissive.setHex(m.userData._emColor);
+          m.emissiveIntensity = m.userData._emInt;
+        }
+      }
+    });
+  }
+
+  function enterInspect(partId) {
+    const part = phone.parts[partId];
+    const info = PART_DETAILS[partId];
+    if (!part || !info) return;
+
+    if (state.inspectId && state.inspectId !== partId) setHighlight(state.inspectId, false);
+    state.inspectId = partId;
+    setHighlight(partId, true);
+    controls.autoRotate = false;
+    inspectEl.hidden = false;
+    inspectKicker.textContent = info.kicker;
+    inspectTitle.textContent = info.title;
+    inspectBody.textContent = info.body;
+    inspectSpecs.innerHTML = info.specs.map((s) => `<li>${s}</li>`).join("");
+
+    part.updateWorldMatrix(true, true);
+    box.makeEmpty();
+    part.traverse((child) => {
+      if (!child.isMesh || child.userData.helper || !child.geometry) return;
+      if (!child.geometry.boundingBox) child.geometry.computeBoundingBox();
+      scratchBox.copy(child.geometry.boundingBox).applyMatrix4(child.matrixWorld);
+      box.union(scratchBox);
+    });
+    if (box.isEmpty()) box.setFromObject(part);
+    box.getCenter(boxCenter);
+    box.getSize(boxSize);
+    const isPort = PORT_IDS.has(partId);
+    const radius = isPort
+      ? Math.max(boxSize.length() * 1.35, 12)
+      : Math.max(boxSize.length() * 0.7, 18);
+    const side = camera.position.z >= 0 ? 0.42 : -0.42;
+    const dir = isPort
+      ? new THREE.Vector3(0, -0.84, side).normalize()
+      : camera.position.clone().sub(controls.target).normalize();
+    const dest = boxCenter.clone().add(dir.multiplyScalar(isPort ? radius * 1.55 : radius * 2.15));
+
+    gsap.to(controls.target, {
+      x: boxCenter.x,
+      y: boxCenter.y,
+      z: boxCenter.z,
+      duration: 0.85,
+      ease: "power3.inOut",
+    });
+    gsap.to(camera.position, {
+      x: dest.x,
+      y: dest.y,
+      z: dest.z,
+      duration: 0.85,
+      ease: "power3.inOut",
+    });
+  }
+
+  function exitInspect() {
+    if (!state.inspectId) return;
+##### FOLD experience.js SLIDER AND SCROLL
+
+  const onSliderInput = () => {
+    const t = Number(explodeSlider.value) / 100;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (lenis) lenis.scrollTo(Math.max(0, t * max), { immediate: true });
+    else window.scrollTo(0, Math.max(0, t * max));
+  };
+  explodeSlider.addEventListener("input", onSliderInput);
+
+  let ownsLenis = false;
+##### FOLD experience.js LOADER
+      root.querySelectorAll(".swatch").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      phone.setColorway(btn.dataset.color);
+    });
+  });
+
+  const onResize = () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+    labelRenderer.setSize(w, h);
+    updateScene(state.progress);
+  };
+  window.addEventListener("resize", onResize);
+
+  let raf = 0;
+  let running = true;
+  function tick(now) {
+    if (!running) return;
+    raf = requestAnimationFrame(tick);
+    if (document.hidden) return;
+
+    controls.update();
+    if (state.dirty) {
+      updateScene(state.progress);
+      state.dirty = false;
+    } else if (!state.inspectId) {
+      fitDistance();
+    }
+
+    updateLabels(state.progress);
+
+    if (pendingPointer && now - lastPickAt > 48) {
+      lastPickAt = now;
+      const event = pendingPointer;
+      pendingPointer = null;
+      const id = pickPart(event.clientX, event.clientY);
+      if (id !== state.hovering) {
+        if (state.hovering && state.hovering !== state.inspectId) setHighlight(state.hovering, false);
+        if (id && id !== state.inspectId) setHighlight(id, true);
+        state.hovering = id;
+        canvas.style.cursor = id ? "pointer" : "grab";
+      }
+    }
+
+    renderer.render(scene, camera);
+    if (state.anyLabelVisible) labelRenderer.render(scene, camera);
+  }
+
+  updateScene(0);
+  tick(performance.now());
+
+  const revealExperience = () => {
+    if (!running) return;
+    loader?.classList.add("done");
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  };
+##### Pixel3DPage.jsx
+import { useEffect, useRef } from "react";
+import { mountPixel3D } from "../pixel3d/experience";
+import { useLenis } from "../hooks/useLenis";
+import { useTheme } from "../context/ThemeContext";
+import "../pixel3d/pixel3d.css";
+
+export default function Pixel3DPage() {
+  const rootRef = useRef(null);
+  const apiRef = useRef(null);
+  const { lenis } = useLenis() || {};
+  const lenisRef = useRef(lenis);
+  lenisRef.current = lenis;
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    if (!rootRef.current) return undefined;
+
+    let cancelled = false;
+    let api = null;
+    let poll = null;
+    let fallback = null;
+
+    const mount = () => {
+      if (cancelled || api || !rootRef.current) return;
+      document.body.dataset.pixel3d = "1";
+      api = mountPixel3D(rootRef.current, {
+        lenis: lenisRef.current || undefined,
+        minLoaderMs: 2000,
+      });
+      apiRef.current = api;
+      api.setTheme?.(theme);
+    };
+
+    if (lenisRef.current) {
+      mount();
+    } else {
+      poll = window.setInterval(() => {
+        if (lenisRef.current) {
+          window.clearInterval(poll);
+          window.clearTimeout(fallback);
+          mount();
+        }
+      }, 16);
+      fallback = window.setTimeout(() => {
+        window.clearInterval(poll);
+        mount();
+      }, 150);
+    }
+
+    return () => {
+      cancelled = true;
+      if (poll) window.clearInterval(poll);
+      if (fallback) window.clearTimeout(fallback);
+      if (api) {
+        api.destroy();
+        apiRef.current = null;
+        delete document.body.dataset.pixel3d;
+      }
+    };
+    // Mount once; theme updates handled separately
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    apiRef.current?.setTheme?.(theme);
+  }, [theme]);
+
+  return (
+    <div className="pixel3d-root" ref={rootRef} data-scene-theme={theme}>
+      <div id="loader">
+        <div className="loader-inner">
+          <div className="loader-g">G</div>
+          <p>Building Pixel 10 Pro</p>
+          <div className="loader-bar">
+            <span />
+          </div>
+        </div>
+      </div>
+
+      <canvas id="scene" />
+      <div id="label-layer" />
+      <div className="grain" aria-hidden="true" />
+
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark">G</span>
+          <span>Pixel 10 Pro · Inside</span>
+        </div>
+        <div className="colorways" role="group" aria-label="Colorways">
+          <button className="swatch active" data-color="obsidian" title="Obsidian" aria-label="Obsidian" type="button" />
+          <button className="swatch" data-color="moonstone" title="Moonstone" aria-label="Moonstone" type="button" />
+          <button className="swatch" data-color="jade" title="Jade" aria-label="Jade" type="button" />
+          <button className="swatch" data-color="porcelain" title="Porcelain" aria-label="Porcelain" type="button" />
+        </div>
+      </header>
+
+      <div className="progress-track" aria-hidden="true">
+        <span id="progress-fill" />
+      </div>
+
+      <div className="scroll-hint" id="scroll-hint">
+        <span className="hidden sm:inline">Drag to spin · Click a part · Scroll to open</span>
+        <span className="sm:hidden">Drag to spin · 2-finger scroll to open</span>
+        <div className="mouse">
+          <i />
+        </div>
+      </div>
+
+      <input
+        className="explode-slider"
+        id="explode-slider"
+        type="range"
+        min="0"
+        max="100"
+        defaultValue="0"
+        aria-label="Open phone"
+      />
+
+      <aside className="inspect" id="inspect" hidden>
+        <button className="inspect-close" id="inspect-close" type="button">
+          Back
+        </button>
+        <p className="inspect-kicker" id="inspect-kicker" />
+        <h2 id="inspect-title" />
+        <p className="inspect-body" id="inspect-body" />
+        <ul className="spec-pills" id="inspect-specs" />
+      </aside>
+
+      <main id="scroll-root" aria-hidden="true">
+        <section className="chapter" />
+        <section className="chapter" />
+        <section className="chapter" />
+        <section className="chapter chapter-tall" />
+        <section className="chapter" />
+        <section className="chapter" />
+      </main>
+    </div>
+  );
+}
+##### PixelFold3DPage.jsx
+import { useEffect, useRef } from "react";
+import { mountPixelFold3D } from "../pixel3d-fold/experience";
+import { useLenis } from "../hooks/useLenis";
+import { useTheme } from "../context/ThemeContext";
+import "../pixel3d/pixel3d.css";
+
+export default function PixelFold3DPage() {
+  const rootRef = useRef(null);
+  const apiRef = useRef(null);
+  const { lenis } = useLenis() || {};
+  const lenisRef = useRef(lenis);
+  lenisRef.current = lenis;
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    if (!rootRef.current) return undefined;
+
+    let cancelled = false;
+    let api = null;
+    let poll = null;
+    let fallback = null;
+
+    const mount = () => {
+      if (cancelled || api || !rootRef.current) return;
+      document.body.dataset.pixel3d = "1";
+      api = mountPixelFold3D(rootRef.current, {
+        lenis: lenisRef.current || undefined,
+        minLoaderMs: 2000,
+      });
+      apiRef.current = api;
+      api.setTheme?.(theme);
+    };
+
+    if (lenisRef.current) {
+      mount();
+    } else {
+      poll = window.setInterval(() => {
+        if (lenisRef.current) {
+          window.clearInterval(poll);
+          window.clearTimeout(fallback);
+          mount();
+        }
+      }, 16);
+      fallback = window.setTimeout(() => {
+        window.clearInterval(poll);
+        mount();
+      }, 150);
+    }
+
+    return () => {
+      cancelled = true;
+      if (poll) window.clearInterval(poll);
+      if (fallback) window.clearTimeout(fallback);
+      if (api) {
+        api.destroy();
+        apiRef.current = null;
+        delete document.body.dataset.pixel3d;
+      }
+    };
+    // Mount once; theme updates handled separately
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    apiRef.current?.setTheme?.(theme);
+  }, [theme]);
+
+  return (
+    <div className="pixel3d-root" ref={rootRef} data-scene-theme={theme}>
+      <div id="loader">
+        <div className="loader-inner">
+          <div className="loader-g">G</div>
+          <p>Building Pixel 10 Pro Fold</p>
+          <div className="loader-bar">
+            <span />
+          </div>
+        </div>
+      </div>
+
+      <canvas id="scene" />
+      <div id="label-layer" />
+      <div className="grain" aria-hidden="true" />
+
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark">G</span>
+          <span>Pixel 10 Pro Fold · Inside</span>
+        </div>
+        <div className="colorways" role="group" aria-label="Colorways">
+          <button
+            className="swatch active"
+            data-color="moonstone"
+            title="Moonstone"
+            aria-label="Moonstone"
+            type="button"
+          />
+          <button className="swatch" data-color="jade" title="Jade" aria-label="Jade" type="button" />
+        </div>
+      </header>
+
+      <div className="progress-track" aria-hidden="true">
+        <span id="progress-fill" />
+      </div>
+
+      <div className="scroll-hint" id="scroll-hint">
+        <span className="hidden sm:inline">Drag to spin · Click a part · Scroll to open</span>
+        <span className="sm:hidden">Drag to spin · 2-finger scroll to open</span>
+        <div className="mouse">
+          <i />
+        </div>
+      </div>
+
+      <input
+        className="explode-slider"
+        id="explode-slider"
+        type="range"
+        min="0"
+        max="100"
+        defaultValue="0"
+        aria-label="Unfold phone"
+      />
+
+      <aside className="inspect" id="inspect" hidden>
+        <button className="inspect-close" id="inspect-close" type="button">
+          Back
+        </button>
+        <p className="inspect-kicker" id="inspect-kicker" />
+        <h2 id="inspect-title" />
+        <p className="inspect-body" id="inspect-body" />
+        <ul className="spec-pills" id="inspect-specs" />
+      </aside>
+
+      <main id="scroll-root" aria-hidden="true">
+        <section className="chapter" />
+        <section className="chapter" />
+        <section className="chapter" />
+        <section className="chapter chapter-tall" />
+        <section className="chapter" />
+        <section className="chapter" />
+      </main>
+    </div>
+  );
+}
